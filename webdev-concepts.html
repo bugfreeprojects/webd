@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WebCraft — Learn Web Development</title>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
 <style>
   :root {
     --bg: #0d0d14;
@@ -25,7 +26,7 @@
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 120px; }
 
   body {
     font-family: 'Nunito', sans-serif;
@@ -78,7 +79,7 @@
     font-family: 'Syne', sans-serif;
     font-weight: 800; font-size: 1.1rem;
     background: linear-gradient(90deg, var(--cyan), var(--purple));
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
   }
   .nav-links { display: flex; gap: 24px; list-style: none; }
   .nav-links a {
@@ -86,6 +87,18 @@
     font-weight: 600; transition: color 0.2s;
   }
   .nav-links a:hover { color: var(--cyan); }
+  .nav-toggle {
+    display: none;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 8px 14px;
+    color: var(--text);
+    font-weight: 700;
+    font-size: 0.8rem;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+  }
   .nav-cta {
     background: linear-gradient(135deg, var(--cyan), var(--purple));
     border: none; border-radius: 50px; padding: 8px 20px;
@@ -93,6 +106,7 @@
     cursor: pointer; font-family: 'Nunito', sans-serif;
     box-shadow: 0 4px 15px rgba(0,240,255,0.3);
     transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-flex; align-items: center; text-decoration: none;
   }
   .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,240,255,0.4); }
 
@@ -123,7 +137,7 @@
   .hero h1 .line2 {
     display: block;
     background: linear-gradient(90deg, var(--cyan), var(--purple), var(--pink));
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     background-size: 200%; animation: gradShift 4s ease infinite;
   }
   @keyframes gradShift { 0%,100% { background-position: 0%; } 50% { background-position: 100%; } }
@@ -161,10 +175,12 @@
   .btn-secondary:hover { transform: translateY(-3px); border-color: var(--cyan); color: var(--cyan); }
 
   /* ── SCROLL ANIMATION ── */
-  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .js .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .js .reveal.visible { opacity: 1; transform: translateY(0); }
 
   @keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+
+  section { scroll-margin-top: 120px; }
 
   /* ── SECTION HEADERS ── */
   .section-tag {
@@ -438,7 +454,7 @@
   .stat-num {
     font-family: 'Syne', sans-serif; font-size: 2.8rem; font-weight: 800;
     background: linear-gradient(90deg, var(--cyan), var(--purple));
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
   }
   .stat-label { font-size: 0.85rem; color: var(--muted); margin-top: 6px; font-weight: 600; }
 
@@ -451,7 +467,7 @@
   .footer-logo {
     font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 800;
     background: linear-gradient(90deg, var(--cyan), var(--purple));
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     margin-bottom: 16px;
   }
   .footer-text { color: var(--muted); font-size: 0.85rem; }
@@ -461,7 +477,22 @@
 
   /* ── RESPONSIVE ── */
   @media (max-width: 768px) {
-    .nav-links { display: none; }
+    nav {
+      width: calc(100% - 24px);
+      padding: 14px 18px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .js .nav-toggle { display: inline-flex; }
+    .nav-links {
+      width: 100%;
+      flex-direction: column;
+      gap: 12px;
+      padding: 8px 0 4px;
+    }
+    .js .nav-links { display: none; }
+    .js nav.menu-open .nav-links { display: flex; }
+    .nav-cta { display: none; }
     .big-three-grid { grid-template-columns: 1fr; }
     .concepts-grid { grid-template-columns: repeat(2, 1fr); }
     .stats-inner { grid-template-columns: repeat(2, 1fr); }
@@ -488,15 +519,16 @@
 </div>
 
 <!-- NAV -->
-<nav>
+<nav aria-label="Primary">
   <div class="nav-logo">⚡ WebCraft</div>
-  <ul class="nav-links">
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+  <ul class="nav-links" id="primary-nav">
     <li><a href="#big-three">Basics</a></li>
     <li><a href="#how-web">How It Works</a></li>
     <li><a href="#concepts">Concepts</a></li>
     <li><a href="#roadmap">Roadmap</a></li>
   </ul>
-  <button class="nav-cta">Start Learning →</button>
+  <a class="nav-cta" href="#big-three">Start Learning →</a>
 </nav>
 
 <!-- HERO -->
@@ -862,17 +894,42 @@ button.<span class="c-fn">addEventListener</span>(<span class="c-str">'click'</s
 </footer>
 
 <script>
+  const nav = document.querySelector('nav');
+  const navToggle = document.querySelector('.nav-toggle');
+  const navLinks = document.querySelector('.nav-links');
+
+  if (nav && navToggle && navLinks) {
+    navToggle.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('menu-open');
+      navToggle.setAttribute('aria-expanded', String(isOpen));
+      navToggle.textContent = isOpen ? 'Close' : 'Menu';
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('menu-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        navToggle.textContent = 'Menu';
+      });
+    });
+  }
   // ── SCROLL REVEAL ──
   const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
-      if (entry.isIntersecting) {
-        setTimeout(() => entry.target.classList.add('visible'), i * 80);
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1 });
-  reveals.forEach(el => observer.observe(el));
+  const hasIntersectionObserver = 'IntersectionObserver' in window;
+
+  if (hasIntersectionObserver) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  } else {
+    reveals.forEach(el => el.classList.add('visible'));
+  }
 
   // ── CODE TABS ──
   function switchTab(lang, btn) {
@@ -901,17 +958,25 @@ button.<span class="c-fn">addEventListener</span>(<span class="c-str">'click'</s
       el.textContent = Math.floor(current) + suffix;
     }, 30);
   }
-  const statsObserver = new IntersectionObserver((entries) => {
-    if (entries[0].isIntersecting) {
-      const nums = document.querySelectorAll('.stat-num');
-      animateCounter(nums[0], 3);
-      animateCounter(nums[1], 6, '+');
-      nums[2].textContent = '∞';
-      nums[3].textContent = '0';
-      statsObserver.disconnect();
-    }
-  }, { threshold: 0.5 });
-  statsObserver.observe(document.querySelector('.stats-inner'));
+  if (hasIntersectionObserver) {
+    const statsObserver = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) {
+        const nums = document.querySelectorAll('.stat-num');
+        animateCounter(nums[0], 3);
+        animateCounter(nums[1], 6, '+');
+        nums[2].textContent = '∞';
+        nums[3].textContent = '0';
+        statsObserver.disconnect();
+      }
+    }, { threshold: 0.5 });
+    statsObserver.observe(document.querySelector('.stats-inner'));
+  } else if (document.querySelector('.stats-inner')) {
+    const nums = document.querySelectorAll('.stat-num');
+    nums[0].textContent = '3';
+    nums[1].textContent = '6+';
+    nums[2].textContent = '∞';
+    nums[3].textContent = '0';
+  }
 </script>
 </body>
 </html>
